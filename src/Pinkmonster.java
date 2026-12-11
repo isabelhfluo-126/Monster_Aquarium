@@ -30,7 +30,7 @@ public class Pinkmonster {
     public Pinkmonster(int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
-        dx =10;
+        dx =5;
         dy =10;
         width = 60;
         height = 60;

@@ -40,10 +40,15 @@ public class BasicGameApp implements Runnable {
 	public BufferStrategy bufferStrategy;
 	public Image purplepic;
 	public Image pinkpic;
+	public Image orangepic;
+	public Image BackgroundPic;
+
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
-	private Purplemonster purple;
+   	private Purplemonster purple;
 	private Pinkmonster pink;
+	private Orangemonster orange;
+
 
 
    // Main method definition
@@ -61,14 +66,24 @@ public class BasicGameApp implements Runnable {
 	public BasicGameApp() {
       
       setUpGraphics();
+	  //backgroundpic
+		BackgroundPic = Toolkit.getDefaultToolkit().getImage("Backgroundpic.png");
        
       //variable and objects
-      //create (construct) the objects needed for the game and load up 
+      //create (construct) the objects needed for the game and load up
 		purplepic = Toolkit.getDefaultToolkit().getImage("Purplemonster.png"); //load the picture
 		purple = new Purplemonster(10,100);
 
 		pinkpic = Toolkit.getDefaultToolkit().getImage("Pinkmonster.png");
-		pink =new Pinkmonster(10,100);
+		pink =new Pinkmonster(300,50);
+
+		orangepic = Toolkit.getDefaultToolkit().getImage("Orangemonster.png");
+		orange =new Orangemonster(20,100);
+
+		//make position random
+		purple.dy= (int)(Math.random()*10)+1;
+		pink.dx = (int)(Math.random()*10)+1;
+		orange.dy = (int)(Math.random()*10)+1;
 
 
 	}// BasicGameApp()
@@ -98,6 +113,7 @@ public class BasicGameApp implements Runnable {
       //calls the move( ) code in the objects
 		purple.move();
 		pink.move();
+		orange.move();
 
 	}
 	
@@ -147,9 +163,13 @@ public class BasicGameApp implements Runnable {
 		Graphics2D g = (Graphics2D) bufferStrategy.getDrawGraphics();
 		g.clearRect(0, 0, WIDTH, HEIGHT);
 
+		//image of background
+		g.drawImage(BackgroundPic, 0, 0, WIDTH, HEIGHT, null);
+
       //draw the image of the astronaut
 		g.drawImage(purplepic, purple.xpos, purple.ypos, purple.width, purple.height, null);
 		g.drawImage(pinkpic, pink.xpos, pink.ypos, pink.width, pink.height, null);
+		g.drawImage(orangepic, orange.xpos, orange.ypos, orange.width, orange.height, null);
 
 		g.dispose();
 
