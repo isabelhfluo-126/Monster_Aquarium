@@ -39,10 +39,11 @@ public class BasicGameApp implements Runnable {
    
 	public BufferStrategy bufferStrategy;
 	public Image purplepic;
-
+	public Image pinkpic;
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
 	private Purplemonster purple;
+	private Pinkmonster pink;
 
 
    // Main method definition
@@ -65,6 +66,9 @@ public class BasicGameApp implements Runnable {
       //create (construct) the objects needed for the game and load up 
 		purplepic = Toolkit.getDefaultToolkit().getImage("Purplemonster.png"); //load the picture
 		purple = new Purplemonster(10,100);
+
+		pinkpic = Toolkit.getDefaultToolkit().getImage("Pinkmonster.png");
+		pink =new Pinkmonster(10,100);
 
 
 	}// BasicGameApp()
@@ -93,6 +97,7 @@ public class BasicGameApp implements Runnable {
 	{
       //calls the move( ) code in the objects
 		purple.move();
+		pink.move();
 
 	}
 	
@@ -144,6 +149,7 @@ public class BasicGameApp implements Runnable {
 
       //draw the image of the astronaut
 		g.drawImage(purplepic, purple.xpos, purple.ypos, purple.width, purple.height, null);
+		g.drawImage(pinkpic, pink.xpos, pink.ypos, pink.width, pink.height, null);
 
 		g.dispose();
 
