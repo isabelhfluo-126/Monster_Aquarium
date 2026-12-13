@@ -15,8 +15,7 @@
 import java.awt.Graphics2D;
 import java.awt.image.BufferStrategy;
 import java.awt.*;
-import javax.swing.JFrame;
-import javax.swing.JPanel;
+import javax.swing.*;
 
 
 //*******************************************************************************
@@ -29,18 +28,22 @@ public class BasicGameApp implements Runnable {
    //You can set their initial values too
    
    //Sets the width and height of the program window
-	final int WIDTH = 1000;
+   int WIDTH = 1000;
 	final int HEIGHT = 700;
 
-   //Declare the variables needed for the graphics
+	//Declare the variables needed for the graphics
 	public JFrame frame;
 	public Canvas canvas;
-   public JPanel panel;
-   
+   	public JPanel panel;
+
+
+
+
 	public BufferStrategy bufferStrategy;
 	public Image purplepic;
 	public Image pinkpic;
 	public Image orangepic;
+	public Image swordpic;
 	public Image BackgroundPic;
 
    //Declare the objects used in the program
@@ -48,8 +51,19 @@ public class BasicGameApp implements Runnable {
    	private Purplemonster purple;
 	private Pinkmonster pink;
 	private Orangemonster orange;
+	private Sword sword;
 
+	private int purplehits= 0;
+	private int pinkhits= 0;
+	private int orangehits= 0;
 
+	private boolean purplePinkCrashing = false;
+	private boolean purpleOrangeCrashing = false;
+	private boolean pinkOrangeCrashing = false;
+
+	private boolean swordPurpleCrashing = false;
+	private boolean swordPinkCrashing = false;
+	private boolean swordOrangeCrashing = false;
 
    // Main method definition
    // This is the code that runs first and automatically
@@ -72,13 +86,17 @@ public class BasicGameApp implements Runnable {
       //variable and objects
       //create (construct) the objects needed for the game and load up
 		purplepic = Toolkit.getDefaultToolkit().getImage("Purplemonster.png"); //load the picture
-		purple = new Purplemonster(10,100);
+		purple = new Purplemonster((int)(Math.random()*(WIDTH-100)),(int)(Math.random()*(HEIGHT-100)));
 
 		pinkpic = Toolkit.getDefaultToolkit().getImage("Pinkmonster.png");
-		pink =new Pinkmonster(300,50);
+		pink =new Pinkmonster((int)(Math.random()*(WIDTH-100)),(int)(Math.random()*(HEIGHT-100)));
 
 		orangepic = Toolkit.getDefaultToolkit().getImage("Orangemonster.png");
-		orange =new Orangemonster(20,100);
+		orange =new Orangemonster((int)(Math.random()*(WIDTH-100)),(int)(Math.random()*(HEIGHT-100)));
+
+		swordpic = Toolkit.getDefaultToolkit().getImage("sword.png");
+		sword = new Sword(0,0);
+
 
 		//make position random
 		purple.dy= (int)(Math.random()*10)+1;
@@ -111,12 +129,154 @@ public class BasicGameApp implements Runnable {
 	public void moveThings()
 	{
       //calls the move( ) code in the objects
-		purple.move();
-		pink.move();
-		orange.move();
+		sword.move();
+		if(purple.isAlive==true) {
+			purple.move();
+		}
+
+		if(pink.isAlive==true) {
+			pink.move();
+		}
+
+		if(orange.isAlive==true) {
+			orange.move();
+		}
+
+		crashing();
+		swordhit();
+		pinkOrangeSpeedUp();
 
 	}
-	
+
+	public void crashing(){
+
+		//purple and pink
+		if (purple.hitBox.intersects(pink.hitBox) && purple.isCrashing==false && pink.isAlive==true&& purple.isAlive) { //when they are intersecting
+			if (!purplePinkCrashing) {
+				purple.dx = -purple.dx;
+				purple.dy = -purple.dy;
+				pink.dx = -pink.dx;
+				pink.dy = -pink.dy;
+
+				pinkhits++;
+				purplehits++;
+
+				if (purplehits >= 3) {
+					purple.isAlive = false;
+				}
+
+				if (pinkhits >= 3) {
+					pink.isAlive = false;
+				}
+				purplePinkCrashing = true;
+			}
+		}else {
+			purplePinkCrashing = false;
+		}
+
+		//purple and orange
+		if (purple.hitBox.intersects(orange.hitBox) && purple.isCrashing==false && orange.isAlive==true && purple.isAlive) {
+		if (!purpleOrangeCrashing){
+			purple.dx = -purple.dx;
+			purple.dy = -purple.dy;
+			orange.dx = -orange.dx;
+			orange.dy = -orange.dy;
+
+			purplehits++;
+			orangehits++;
+
+			if (purplehits >= 3) {
+				purple.isAlive = false;
+			}
+
+			if (orangehits >= 3) {
+				orange.isAlive = false;
+			}
+			purpleOrangeCrashing = true;
+		}
+		}else {
+			purpleOrangeCrashing = false;
+		}
+	}
+
+	public void swordhit(){
+		//sword and purple
+		if (purple.hitBox.intersects(sword.hitBox) && purple.isCrashing==false && sword.isAlive==true && purple.isAlive==true) { //when they are intersecting
+			if (!swordPurpleCrashing) {
+				purple.xpos = (int)(Math.random()*(WIDTH - purple.width));
+				purple.ypos = (int)(Math.random()*(HEIGHT - purple.height));
+
+				swordPurpleCrashing = true;
+			}
+		}else {
+			swordPurpleCrashing = false;
+		}
+
+		//sword and pink
+		if (pink.hitBox.intersects(sword.hitBox) && pink.isCrashing==false && sword.isAlive==true && pink.isAlive==true) { //when they are intersecting
+			if (!swordPinkCrashing) {
+				pink.xpos = (int)(Math.random()*(WIDTH - pink.width));
+				pink.ypos = (int)(Math.random()*(HEIGHT - pink.height));
+
+				swordPinkCrashing = true;
+			}
+		}else {
+			swordPinkCrashing = false;
+		}
+
+		//sword and orange
+		if (orange.hitBox.intersects(sword.hitBox) && orange.isCrashing==false && sword.isAlive==true && orange.isAlive==true) { //when they are intersecting
+			if (!swordOrangeCrashing) {
+				orange.xpos = (int)(Math.random()*(WIDTH - orange.width));
+				orange.ypos = (int)(Math.random()*(HEIGHT - orange.height));
+
+				swordOrangeCrashing = true;
+			}
+		}else {
+			swordOrangeCrashing = false;
+		}
+
+
+	}
+
+	public void pinkOrangeSpeedUp(){
+		if (pink.hitBox.intersects(orange.hitBox) && pink.isCrashing==false && orange.isAlive==true && pink.isAlive) {
+			if (!pinkOrangeCrashing){
+				pink.dx = -pink.dx*2;
+				pink.dy = -pink.dy*2;
+				orange.dx = -orange.dx*2;
+				orange.dy = -orange.dy*2;
+
+				pinkhits++;
+				orangehits++;
+
+
+				//cap it at 20
+				if(pink.dx>20) pink.dx=20;
+				if(pink.dx<-20) pink.dx=-20;
+				if(pink.dy>20) pink.dy=20;
+				if(pink.dy<-20) pink.dy=-20;
+
+				if(orange.dx>20) orange.dx=20;
+				if(orange.dx<-20) orange.dx=-20;
+				if(orange.dy>20) orange.dy=20;
+				if(orange.dy<-20) orange.dy=-20;
+
+				if (orangehits >= 3) {
+					orange.isAlive = false;
+				}
+
+				if (pinkhits >= 3) {
+					pink.isAlive = false;
+				}
+
+				pinkOrangeCrashing = true;
+			}
+		}else {
+			pinkOrangeCrashing = false;
+		}
+	}
+
    //Pauses or sleeps the computer for the amount specified in milliseconds
    public void pause(int time ){
    		//sleep
@@ -134,8 +294,8 @@ public class BasicGameApp implements Runnable {
       panel = (JPanel) frame.getContentPane();  //sets up a JPanel which is what goes in the frame
       panel.setPreferredSize(new Dimension(WIDTH, HEIGHT));  //sizes the JPanel
       panel.setLayout(null);   //set the layout
-   
-      // creates a canvas which is a blank rectangular area of the screen onto which the application can draw
+
+	   // creates a canvas which is a blank rectangular area of the screen onto which the application can draw
       // and trap input events (Mouse and Keyboard events)
       canvas = new Canvas();  
       canvas.setBounds(0, 0, WIDTH, HEIGHT);
@@ -165,11 +325,20 @@ public class BasicGameApp implements Runnable {
 
 		//image of background
 		g.drawImage(BackgroundPic, 0, 0, WIDTH, HEIGHT, null);
+		g.drawImage(swordpic, sword.xpos, sword.ypos, sword.width, sword.height, null);
 
       //draw the image of the astronaut
-		g.drawImage(purplepic, purple.xpos, purple.ypos, purple.width, purple.height, null);
-		g.drawImage(pinkpic, pink.xpos, pink.ypos, pink.width, pink.height, null);
+		if(purple.isAlive) {
+			g.drawImage(purplepic, purple.xpos, purple.ypos, purple.width, purple.height, null);
+		}
+
+		if(pink.isAlive) {
+			g.drawImage(pinkpic, pink.xpos, pink.ypos, pink.width, pink.height, null);
+		}
+
+		if(orange.isAlive){
 		g.drawImage(orangepic, orange.xpos, orange.ypos, orange.width, orange.height, null);
+		}
 
 		g.dispose();
 
